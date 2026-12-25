@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 
-export default function Layout() {
+export default function Layout({ hideFooter = false }) {
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -16,7 +16,7 @@ export default function Layout() {
       <main className="flex-1">
         <Outlet />
       </main>
-      <Footer />
+      {!hideFooter && <Footer />}
     </div>
   );
 }
